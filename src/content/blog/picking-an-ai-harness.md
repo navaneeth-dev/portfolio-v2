@@ -32,6 +32,12 @@ Give me **Working** for tasks still running, **Needs me** for blocked tasks, **D
 
 [T3 Code's sidebar](https://t3.codes/docs/thread-sidebar) gets the split between Working, Active, and Settled right. The rest of the app didn't feel polished when I tried it. It's packed with features, but I didn't enjoy using it. The free [T3 Connect relay](https://t3.codes/docs/remote-access#more-machines-with-t3-chat) also caps you at three hosts, not three devices. And if the plan is to fix what I don't like upstream, read the [contribution rules](https://github.com/pingdotgg/t3code/blob/main/CONTRIBUTING.md) first: outside PRs are mostly for bug fixes, not new features or UI overhauls.
 
+## Search the damn transcript
+
+Searching thread titles isn't full-text search. I remember the error string, the filename, or the reason we ruled out a fix. I don't remember the title the agent generated three weeks ago.
+
+Search my prompts and the agent's replies across projects, including settled threads. Let me match an exact phrase, narrow by project or host, and jump straight to the matching message. If the only hit is in a test log or tool result, let me find that too. I shouldn't have to reopen six threads or debug the same thing twice.
+
 ## Bots should save me from babysitting threads
 
 The part I like about [Grok Bot's team setup](https://grok.com/guides/bot/how-i-run-multiple-teams-of-grok-bots) is the coordinator. When I have several features or apps in flight, I want one lead thread per app that can check on workers, send follow-ups, and tell me what's blocked or ready for review. I want that inside the ADE. I'm not setting up Discord or Slack to get my own agents to talk to each other.
