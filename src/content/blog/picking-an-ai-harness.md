@@ -61,3 +61,7 @@ For spoken tasks, I'll take ChatGPT over Claude. I can talk through an idea in v
 I'm trialing Paseo now. It's better than T3 Code for me, but I still miss the at-a-glance sidebar in T3 Code or Herdr. The Git diff view feels rough, too. Reviewing what the agent changed is half the job. I shouldn't want to leave the app every time I open a diff.
 
 Orca feels bloated as fuck. Herdr, Rex, and OMP are great, but they don't give me the whole setup I want. The gap is an integrated workspace: I want the browser next to the agent and the diff, not another tool I have to wire up myself.
+
+[Amp](https://ampcode.com/) is polished as fuck. It [lets me bring my own API keys](https://ampcode.com/docs/customize/model-routing), but the requests still go out from Amp's servers. My key, my bill, their server. I want the agent on my machine or VPS to call the provider directly.
+
+[Google Antigravity](https://antigravity.google/) has a different dealbreaker: the app is closed source, so I can't fork it and change it myself. If a core part of the workflow annoys me, I want to be able to patch it, not wait for Google to fix it.
