@@ -16,6 +16,8 @@ I started this post by dictating what I wanted it to say. That's a better test o
 
 I want to start a task on my computer, step away, and check in from my Android phone. When I come back to the desk, I shouldn't have to explain the task again. A mobile client that can start a new chat but can't reopen my working session doesn't solve that problem.
 
+And I want a polished Android app, not a React Native port shipped just to tick the mobile box. I don't care what it's built with if it feels at home on Android: Back takes me where I expect, the keyboard doesn't cover the prompt, and switching apps doesn't wipe out my draft.
+
 The Android test is simple: can I find the session, see what the agent did, and send a correction without fighting a desktop-sized UI? I don't need the phone to do everything my terminal does. I do need the handoff to work reliably.
 
 ## The relay shouldn't be the hard part
