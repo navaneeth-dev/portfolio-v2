@@ -32,6 +32,14 @@ Give me **Working** for tasks still running, **Needs me** for blocked tasks, **D
 
 [T3 Code's sidebar](https://t3.codes/docs/thread-sidebar) gets the split between Working, Active, and Settled right. The rest of the app didn't feel polished when I tried it. It's packed with features, but I didn't enjoy using it. The free [T3 Connect relay](https://t3.codes/docs/remote-access#more-machines-with-t3-chat) also caps you at three hosts, not three devices. And if the plan is to fix what I don't like upstream, read the [contribution rules](https://github.com/pingdotgg/t3code/blob/main/CONTRIBUTING.md) first: outside PRs are mostly for bug fixes, not new features or UI overhauls.
 
+## Bots should save me from babysitting threads
+
+The part I like about [Grok Bot's team setup](https://grok.com/guides/bot/how-i-run-multiple-teams-of-grok-bots) is the coordinator. When I have several features or apps in flight, I want one lead thread per app that can check on workers, send follow-ups, and tell me what's blocked or ready for review. I want that inside the ADE. I'm not setting up Discord or Slack to get my own agents to talk to each other.
+
+For one big feature where the schema, API, and UI keep changing together, give me one OMP thread. Size alone isn't a reason to split the work. I'll use a subagent to investigate a bounded question, review a diff with fresh eyes, or implement something independent. Separate chats don't isolate files: if two agents are editing in parallel, give them separate worktrees. Keep integration in the lead thread.
+
+[Paseo can already do the delegation](https://paseo.sh/docs/orchestration-workflows). A lead can spin up workers or send a prompt to an existing thread by agent ID. What I'm missing is a good view of that work. If I have to open every thread to find out which one needs me, the bots haven't saved me much.
+
 ## Remote development should feel local
 
 If the repo lives on a remote machine, run the agent there. Open the repo, edit files, run tests, and start the dev server in the same environment. I don't want to sync a second checkout or copy commands into another terminal just to run them over SSH.
@@ -49,6 +57,16 @@ Let me hand the agent the tab I'm already looking at when it needs my signed-in 
 [Pi's Code Mode](https://pi.dev/docs/latest/codemode) and OMP's `eval` get this right. The agent can write a short script that calls tools, uses one result to decide what to do next, and prints only what matters. If I ask it to trace where a setting gets written, it can search, read the matching files, and return the write paths without dumping every search hit and file into the chat.
 
 I'd rather have that than watch the agent make a dozen separate tool calls and drag every intermediate result into the conversation.
+
+[Cloudflare's MCP server already does Code Mode](https://blog.cloudflare.com/code-mode-mcp/) for Cloudflare's API, even if I'm using Claude Code. The harness-level version is useful when a task crosses tools: pull the live DNS records, compare them with the repo, cross-reference the tickets, and return only the mismatches.
+
+It isn't faster at everything. One [Pi 1.0 benchmark](https://codegraff.com/blog/graff-rlm-vs-pi-codemode) saw about 13% lower average task time on GPT-6 Astra with Codemode available by default. On MiMo's MCP tasks, direct calls were faster even though Codemode used fewer input tokens on the reports. I'm keeping it available, not forcing it for a one-file read.
+
+## Let me pick worker models without changing the lead
+
+I'd run [OMP in Paseo](https://paseo.sh/docs/supported-providers/omp) and pin the lead to one model. Use profiles to put a cheaper model on a quick investigation or a stronger one on a tricky review. I don't want the main thread switching models under me just because my latest message was short.
+
+Jev is a judge, not a coder. In OMP it can judge difficulty for automatic thinking effort. Picking a different coding model is a separate step: the community [Jev router for OMP](https://github.com/devjtv/jev-router) can do that, but I'd try it in shadow mode before letting it override a worker's model. Jev can make the routing decision through TypeSafe while OMP still calls the coding provider directly.
 
 ## Voice is a bonus. Dictation isn't.
 
