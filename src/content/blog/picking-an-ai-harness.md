@@ -5,29 +5,33 @@ tags:
   - developer-tools
 pubDate: Dec 8 2026
 image: /picking-an-ai-harness.webp
-description: What I look for in an AI harness, from picking up a session on Android to dictating a prompt without sending it by accident.
+description: My AI harness checklist. Onboard fast, ship a real Android app, give me Code Mode, and don't butcher dictation.
 author: Navaneeth
 isDraft: false
 ---
 
-I started this post by dictating what I wanted it to say. That's a better test of an AI harness for me than asking two models the same coding question. I care about how I get an idea into the tool, whether I can carry on away from my desk, and how much setup stands between me and the first useful result.
+I dictated the first draft of this post. That's a better test for my workflow than another model leaderboard. The model can be brilliant and the harness can still suck.
 
-## Cross-platform means Android, too
+## Onboarding comes first
 
-I want to start a task on my computer, step away, and check in from my Android phone. When I come back to the desk, I shouldn't have to explain the task again. A mobile client that can start a new chat but can't reopen my working session doesn't solve that problem.
+I want to install it, connect my model, open a repo, and get to work. If I need a setup call before I can run my first task, I'm out.
 
-And I want a polished Android app, not a React Native port shipped just to tick the mobile box. I don't care what it's built with if it feels at home on Android: Back takes me where I expect, the keyboard doesn't cover the prompt, and switching apps doesn't wipe out my draft.
+Same for the relay. Pair my phone, show me which machine I'm connecting to, and open the session. If the connection drops, tell me how to reconnect. I'm here to use the agent, not learn how the relay works.
 
-The Android test is simple: can I find the session, see what the agent did, and send a correction without fighting a desktop-sized UI? I don't need the phone to do everything my terminal does. I do need the handoff to work reliably.
+## Ship a real Android app
 
-## The relay shouldn't be the hard part
+I want to start a task at my desk, pick up the same session on Android, and send a correction. If the app makes me start a new chat and explain the task again, it doesn't count as cross-platform.
 
-A relay can let me reach the agent from my phone while the work stays on the machine that has the repo and tools. I want setup to be short enough to explain to someone without a call: connect the device, confirm which machine it's paired with, and open the session. If the connection drops, tell me what disconnected and how to reconnect. I shouldn't need to understand the relay just to use it.
+And spare me the half-assed React Native port. Back should go where I expect, the keyboard shouldn't cover the prompt, and switching apps shouldn't eat my draft. Use whatever framework you want. Ship an app that feels like it was built for Android.
 
-## Voice mode is a bonus. Good dictation is a requirement.
+## Code Mode is damn good
 
-Voice mode is for thinking out loud and hearing a reply. Dictation is for getting a prompt into the editor. I use both, but I need different things from them. A voice conversation should be easy to interrupt or end. With dictation, I want to see what was transcribed, fix any mangled filenames or commands, and decide when to send. Getting the words right matters; not submitting them before I've checked them matters more.
+[Pi's Code Mode](https://pi.dev/docs/latest/codemode) and OMP's `eval` get this right. The agent can write a short script that calls tools, uses one result to decide what to do next, and prints only what matters. If I ask it to trace where a setting gets written, it can search, read the matching files, and return the write paths without dumping every search hit and file into the chat.
 
-This is why I prefer ChatGPT to Claude for spoken tasks. ChatGPT's voice mode makes it easy to talk through an idea, and [ChatGPT Translate](https://chatgpt.com/translate/) lets me speak what I want translated instead of typing it first. That's a preference about how I use the apps, not a verdict on which model writes better code.
+I'd rather have that than watch the agent make a dozen separate tool calls and drag every intermediate result into the conversation.
 
-My test for a new harness: start a real task at my desk, pick it up on Android, then dictate a correction and review it before sending. If those three steps feel natural, I'll keep using it long enough to care about everything else.
+## Voice is a bonus. Dictation isn't.
+
+Live voice is for talking through an idea. Give me an obvious way to interrupt it or end the call. Dictation is for writing a prompt. Put the text in the editor and let me fix the mangled filenames before I send it. Don't auto-submit what you guessed I said.
+
+For spoken tasks, I'll take ChatGPT over Claude. I can talk through an idea in voice mode, and [ChatGPT Translate](https://chatgpt.com/translate/) lets me speak what I want translated instead of typing it out. That's why I reach for it. It doesn't have to write better code to win that job.
