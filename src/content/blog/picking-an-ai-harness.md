@@ -24,6 +24,18 @@ I want to start a task at my desk, pick up the same session on Android, and send
 
 And spare me the half-assed React Native port. Back should go where I expect, the keyboard shouldn't cover the prompt, and switching apps shouldn't eat my draft. Use whatever framework you want. Ship an app that feels like it was built for Android.
 
+## Remote development should feel local
+
+If the repo lives on a remote machine, run the agent there. Open the repo, edit files, run tests, and start the dev server in the same environment. I don't want to sync a second checkout or copy commands into another terminal just to run them over SSH.
+
+When my laptop sleeps or my Wi-Fi drops, the remote task should keep running. Let me reconnect to the same session and open the dev server through a forwarded port without setting up a tunnel by hand every time.
+
+## Give the agent a browser
+
+If I ask for a UI fix, open the page, reproduce the bug, and check the fix in a real browser. A green build doesn't tell me whether the button is still hidden behind the keyboard. Click it, resize the viewport, and show me what actually happened.
+
+Let me hand the agent the tab I'm already looking at when it needs my signed-in session. Otherwise, use a separate browser session. Don't make me copy console errors and screenshots back into chat because the harness can't see the page.
+
 ## Code Mode is damn good
 
 [Pi's Code Mode](https://pi.dev/docs/latest/codemode) and OMP's `eval` get this right. The agent can write a short script that calls tools, uses one result to decide what to do next, and prints only what matters. If I ask it to trace where a setting gets written, it can search, read the matching files, and return the write paths without dumping every search hit and file into the chat.
