@@ -12,6 +12,8 @@ isDraft: false
 
 I dictated the first draft of this post. That's a better test for my workflow than another model leaderboard. The model can be brilliant and the harness can still suck.
 
+What I'm actually looking for is an **agentic development environment (ADE)**. Pi or OMP can run the agent. I still need somewhere to see which tasks are running, review the diff, and open the app in a browser without juggling three windows.
+
 ## Onboarding comes first
 
 I want to install it, connect my model, open a repo, and get to work. If I need a setup call before I can run my first task, I'm out.
@@ -53,3 +55,9 @@ I'd rather have that than watch the agent make a dozen separate tool calls and d
 Live voice is for talking through an idea. Give me an obvious way to interrupt it or end the call. Dictation is for writing a prompt. Put the text in the editor and let me fix the mangled filenames before I send it. Don't auto-submit what you guessed I said.
 
 For spoken tasks, I'll take ChatGPT over Claude. I can talk through an idea in voice mode, and [ChatGPT Translate](https://chatgpt.com/translate/) lets me speak what I want translated instead of typing it out. That's why I reach for it. It doesn't have to write better code to win that job.
+
+## What I've tried
+
+I'm trialing Paseo now. It's better than T3 Code for me, but I still miss the at-a-glance sidebar in T3 Code or Herdr. The Git diff view feels rough, too. Reviewing what the agent changed is half the job. I shouldn't want to leave the app every time I open a diff.
+
+Orca feels bloated as fuck. Herdr, Rex, and OMP are great, but they don't give me the whole setup I want. The gap is an integrated workspace: I want the browser next to the agent and the diff, not another tool I have to wire up myself.
