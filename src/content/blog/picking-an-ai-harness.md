@@ -24,6 +24,12 @@ I want to start a task at my desk, pick up the same session on Android, and send
 
 And spare me the half-assed React Native port. Back should go where I expect, the keyboard shouldn't cover the prompt, and switching apps shouldn't eat my draft. Use whatever framework you want. Ship an app that feels like it was built for Android.
 
+## Make the sidebar tell me what needs me
+
+Give me **Working** for tasks still running, **Needs me** for blocked tasks, **Done** for results I haven't reviewed, and **Settled** for work I'm finished with. An agent finishing its turn is not the same as me being done with the task. Keep settled threads searchable. I shouldn't have to open six chats to work out which one needs an answer.
+
+[T3 Code's sidebar](https://t3.codes/docs/thread-sidebar) gets the split between Working, Active, and Settled right. The rest of the app didn't feel polished when I tried it. It's packed with features, but I didn't enjoy using it. The free [T3 Connect relay](https://t3.codes/docs/remote-access#more-machines-with-t3-chat) also caps you at three hosts, not three devices. And if the plan is to fix what I don't like upstream, read the [contribution rules](https://github.com/pingdotgg/t3code/blob/main/CONTRIBUTING.md) first: outside PRs are mostly for bug fixes, not new features or UI overhauls.
+
 ## Remote development should feel local
 
 If the repo lives on a remote machine, run the agent there. Open the repo, edit files, run tests, and start the dev server in the same environment. I don't want to sync a second checkout or copy commands into another terminal just to run them over SSH.
