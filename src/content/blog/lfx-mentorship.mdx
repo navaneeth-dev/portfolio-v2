@@ -1,0 +1,67 @@
+---
+title: "My LFX mentorship experience with Flatcar Container Linux"
+tags:
+  - lfx
+  - flatcar
+  - cncf
+  - kubernetes
+  - linux
+pubDate: "Dec 13 2026"
+image: /lfx-mentorship.png
+description: How I got into the Flatcar Container Linux LFX mentorship on my fourth attempt and built a cloud-init to Butane transpiler for Cluster API.
+author: Navaneeth
+isDraft: false
+---
+
+import ButaneTranspileDemo from "../../components/ButaneTranspileDemo";
+
+I got into LFX on my fourth attempt. On an earlier attempt, I completed 80% of the problem statement and still did not get selected.
+
+This time, the project had never participated in LFX before. I convinced the Flatcar Container Linux maintainers to apply.
+
+I spent the Fall 2026 term as an LFX mentee with Flatcar Container Linux. [elmiko](https://github.com/elmiko) and [tormath1](https://github.com/tormath1) mentored me on [butane-init](https://github.com/flatcar/butane-init), an open-source cloud-init to Butane transpiler for Cluster API.
+
+![Flatcar Container Linux](../../images/logos/flatcar-horizontal-color.svg)
+
+## How I got selected
+
+Around April, I wanted to run Flatcar on Oracle Cloud. Unlike Fedora CoreOS, Flatcar did not have official Oracle Cloud support yet, so I started contributing to add official [CI testing](https://github.com/flatcar/mantle/pull/871) and [builds](https://github.com/flatcar/scripts/pull/3846).
+
+While working with the maintainers, I noticed Flatcar had never been part of the LFX mentorship program. I pitched applying to LFX so the project could attract more contributors and visibility. They agreed and submitted projects for the Fall 2026 term.
+
+Out of all the LFX projects, including the other Flatcar project, I picked the cloud-init to Butane project because I wanted to work on Cluster API.
+
+## Problem statement
+
+In Cluster API, the kubeadm bootstrap provider mixes Kubernetes bootstrapping with OS provisioning such as users, disks, filesystems, and NTP. Because Cluster API has no OS provisioning abstraction, other bootstrap providers like MicroK8s cannot reuse that provisioning code.
+
+The existing Ignition implementation in [bootstrap/kubeadm/pkg/ignition](https://github.com/kubernetes-sigs/cluster-api/tree/main/bootstrap/kubeadm/pkg/ignition) embeds the cloud-init input structs. It renders a Go template into the deprecated Container Linux Config format and outputs Ignition v2.3 instead of Butane.
+
+That Ignition code lives inside `kubernetes-sigs/cluster-api` and depends on internal cloud-init types. Flatcar maintainers cannot upgrade it without changing core Cluster API code and risking regressions for cloud-init users.
+
+## What I made
+
+Node bootstrapping is the final step in Cluster API when a new machine boots. [butane-init](https://github.com/flatcar/butane-init) runs during that step. It takes a cloud-init configuration and converts it into a Butane configuration.
+
+This transpiler replaces the legacy Container Linux Config code in the Cluster API kubeadm bootstrap provider and [coreos-cloudinit](https://github.com/flatcar/coreos-cloudinit).
+
+We built the full Cluster API cloud-config subset in the open, one pull request at a time. That covers all eight stanzas: `users`, `write_files`, `ntp`, `bootcmd`, `runcmd`, `disk_setup`, `fs_setup`, and `mounts`.
+
+<ButaneTranspileDemo client:visible />
+
+## What I learned
+
+- **Code readability with AI.** AI tends to produce dense blocks of code with no vertical spacing between logical sections. `elmiko` pointed this out across multiple reviews, so I started adding blank lines to separate logical steps before opening a pull request.
+- **How open-source contribution works.** Getting code merged upstream requires small, focused pull requests with matching tests and documentation. Maintainers review changes for how easy they will be to maintain months later.
+- **Asynchronous communication.** Maintainers work across different time zones. I learned to write self-contained pull request descriptions and explain trade-offs upfront so reviews can proceed without scheduling a call.
+
+## Tips for future LFX applicants
+
+- Don't try to "build relationships" with mentors.
+- Don't send 100-line AI slop PRs.
+- Care about the problem the project solves and use it yourself. Only think of contributing if you use it.
+- Watch: [Don't Contribute to Open Source](https://youtu.be/5nY_cy8zcO4)
+
+## Acknowledgments
+
+Thank you to my mentors [elmiko](https://github.com/elmiko) and [tormath1](https://github.com/tormath1) for their reviews and guidance during the mentorship.
